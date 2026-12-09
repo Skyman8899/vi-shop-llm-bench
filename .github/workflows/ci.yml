@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Pytest
+        run: pytest -q
+      - name: Validate synthetic products
+        run: python -m bench validate-data data/products_vi.jsonl
+      - name: Dry run without a GPU or model weights
+        run: bash scripts/run_amd_cloud.sh --dry-run --output-dir results/ci-dry-run
+      - name: Dry-run output is labeled unreal
+        run: |
+          python - << 'PY'
+          import json
+          meta = json.load(open("results/ci-dry-run/run_meta.json", encoding="utf-8"))
+          assert meta["backend"] == "mock"
+          assert meta["metrics_are_real"] is False
+          assert meta["gpu_run_confirmed"] is False
+          assert "Mock/dry-run" in meta["disclaimer"]
+          print("dry-run meta ok")
+          PY

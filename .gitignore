@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+results/runs/
+results/dry-run/
+results/ci-dry-run/
+results/cpu-smoke/

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vi-shop-llm-bench"
+version = "0.1.0"
+description = "Benchmark open-weight LLMs for Vietnamese shop product descriptions on vLLM and ROCm"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+vi-shop-bench = "bench.cli:main"
+
+[tool.setuptools]
+packages = ["bench"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
